@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Verification - Arsenal vs Newcastle</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: rgb(246, 248, 249);
+            color: rgb(103, 115, 131);
+            line-height: 1.6;
+        }
+        
+        .email-container {
+            max-width: 652px;
+            margin: 0 auto;
+            background: rgb(255, 255, 255);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .email-header {
+            padding: 40px 30px 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            max-height: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .email-content {
+            padding: 20px 30px 48px;
+        }
+        
+        .greeting {
+            font-size: 32px;
+            font-weight: 700;
+            color: #28a745;
+            margin: 0 0 24px 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .check-icon {
+            font-size: 36px;
+            color: #28a745;
+            order: 2;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s ease;
+        }
+
+        .check-icon.loaded {
+            opacity: 1;
+            transform: scale(1);
+            animation: checkTick 0.6s ease;
+        }
+
+        @keyframes checkTick {
+            0% {
+                transform: scale(0) rotate(-45deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        
+        .greeting-text {
+            order: 1;
+        }
+        
+        .transfer-message {
+            color: rgb(103, 115, 131);
+            line-height: 1.6;
+            margin: 0 0 32px 0;
+            font-size: 16px;
+        }
+        
+        .order-details {
+            background: rgb(248, 250, 251);
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        
+        .order-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .order-value {
+            color: rgb(103, 115, 131);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .order-value.loaded {
+            opacity: 1;
+        }
+        
+        .valid-status {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .event-details-container {
+            display: flex;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            gap: 1rem 1.5rem;
+        }
+        
+        .detail-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 70px;
+            min-width: 200px;
+            background-color: rgb(248, 250, 251);
+            flex: 1 0 calc(50% - 0.75rem);
+            font-size: 1rem;
+            font-weight: 550;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .detail-label {
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: rgb(103, 115, 131);
+        }
+        
+        .detail-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+        }
+        
+        .venue-section {
+            display: flex;
+            flex-grow: 1;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            margin: 32px 0;
+        }
+        
+        .venue-card {
+            background: rgb(248, 250, 251);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e1e5e9;
+            flex: 1 0 auto;
+        }
+        
+        .venue-label {
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: rgb(103, 115, 131);
+        }
+        
+        .venue-info {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .security-section {
+            background: rgb(248, 250, 251);
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+        
+        .security-title {
+            color: #333;
+            margin: 0 0 16px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .security-list {
+            color: rgb(103, 115, 131);
+            line-height: 1.6;
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .security-list li {
+            margin-bottom: 12px;
+        }
+        
+        .security-list strong {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .copyright-section {
+            text-align: center;
+            margin: 32px 0;
+            padding: 20px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #666;
+        }
+        
+        .copyright-text {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .light-blue-link {
+            color: #87CEEB;
+            text-decoration: none;
+        }
+        
+        .light-blue-link:hover {
+            text-decoration: underline;
+        }
+        
+        .email-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            background: rgb(248, 250, 251);
+            padding: 32px;
+            border-top: 1px solid #e1e5e9;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .footer-link {
+            color: rgb(103, 115, 131);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-text {
+            color: rgb(103, 115, 131);
+            margin: 0;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .email-container {
+                margin: 16px;
+            }
+            
+            .event-details-container,
+            .venue-section {  
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .detail-card {
+                flex: 1 0 100%;
+            }
+            
+            .email-footer {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .order-item {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+
+        .loading-dots {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid #e0e0e0;
+            border-top: 3px solid #28a745;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        .loading-dots::before,
+        .loading-dots::after {
+            content: none;
+        }
+
+        .loading-dots span {
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { 
+                transform: rotate(0deg); 
+            }
+            100% { 
+                transform: rotate(360deg); 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        
+        <!-- Header -->
+        <div class="email-header">
+            <img src="viagogo-logo.png" alt="Viagogo" class="logo">
+        </div>
+        
+        <!-- Content -->
+        <div class="email-content">
+            <h2 class="greeting">
+                <span class="check-icon">✓</span>
+                Ticket Verified
+            </h2>
+            
+            <!-- Order Details -->
+            <div class="order-details">
+                <div class="order-item">
+                    <span class="order-label">Order Number:</span>
+                    <span class="order-value" id="orderNumber">
+                        <div class="loading-dots"><span></span></div>
+                    </span>
+                </div>
+                <div class="order-item">
+                    <span class="order-label">Ticket Status:</span>
+                    <span class="order-value" id="ticketStatus">
+                        <div class="loading-dots"><span></span></div>
+                    </span>
+                </div>
+                <div class="order-item">
+                    <span class="order-label">Purchase Date:</span>
+                    <span class="order-value" id="purchaseDate">
+                        <div class="loading-dots"><span></span></div>
+                    </span>
+                </div>
+                <div class="order-item">
+                    <span class="order-label">Expiring Date:</span>
+                    <span class="order-value" id="expiringDate">
+                        <div class="loading-dots"><span></span></div>
+                    </span>
+                </div>
+                <div class="order-item">
+                    <span class="order-label">Purchased By:</span>
+                    <span class="order-value" id="purchasedBy">
+                        <div class="loading-dots"><span></span></div>
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Event Details -->
+            <div class="event-details-container">
+                <div class="detail-card">
+                    <div class="detail-label">Match</div>
+                    <div class="detail-value">Arsenal vs Newcastle</div>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-label">Date & Time</div>
+                    <div class="detail-value">27 July 2025, 19:30</div>
+                </div>
+            </div>
+            
+            <div class="venue-section">
+                <div class="venue-card">
+                    <div class="venue-label">Venue & Seats</div>
+                    <div class="venue-info">Singapore National Stadium</div>
+                    <div class="venue-info">Section 138, Row C, Seats 82-83</div>
+                </div>
+            </div>
+            
+            <!-- Security Measures -->
+            <div class="security-section">
+                <h3 class="security-title">Important Security Measures:</h3>
+                <ul class="security-list">
+                    <li><strong>Confidentiality:</strong> Do not share any pictures or details of your ticket on social media or with anyone else. This is to prevent unauthorized duplication or misuse of your ticket.</li>
+                    <li><strong>Ticket Transfer:</strong> The ticket has been transferred to your account, and it is now your responsibility to ensure its safekeeping. Please do not share your login credentials or ticket details with anyone.</li>
+                </ul>
+            </div>
+            
+            <!-- Copyright Section -->
+            <div class="copyright-section">
+                <div class="copyright-text">
+                    Copyright © viagogo GmbH 2025 (<a href="#" class="light-blue-link">Bedrijfsgegevens</a>) Door deze website te gebruiken, accepteer je de (<a href="#" class="light-blue-link">Algemene</a>) voorwaarden en (<a href="#" class="light-blue-link">Privacybeleid</a>) en het (<a href="#" class="light-blue-link">cookiebeleid</a>) en <a href="#" class="light-blue-link">privacybeleid</a> voor mobiel (<a href="#" class="light-blue-link">Do Not Share My Personal Information/Your Privacy Choices</a>)
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="email-footer">
+            <div class="footer-links">
+                <a href="mailto:support@viagogo.com" class="footer-link">Support</a>
+                <a href="#" class="footer-link">Website</a>
+                <a href="#" class="footer-link">App</a>
+            </div>
+            <p class="footer-text">
+                © 2025 Viagogo. All rights reserved. | Transfer ID: TRF-ARS-NEW-001
+            </p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadingSequence = [
+                { id: 'orderNumber', value: '156237' },
+                { id: 'ticketStatus', value: '<span class="valid-status">Valid</span>' },
+                { id: 'purchaseDate', value: '27 JUL 2025' },
+                { id: 'expiringDate', value: '4 AUG 2025' },
+                { id: 'purchasedBy', value: 'Shouhei-234' }
+            ];
+
+            loadingSequence.forEach((item, index) => {
+                setTimeout(() => {
+                    const element = document.getElementById(item.id);
+                    element.innerHTML = item.value;
+                    element.classList.add('loaded');
+                }, (index + 1) * 3000); // 3 second intervals
+            });
+
+            // Load the check icon after all details are loaded
+            setTimeout(() => {
+                const checkIcon = document.querySelector('.check-icon');
+                checkIcon.classList.add('loaded');
+            }, (loadingSequence.length + 1) * 3000); // After all details + 3 seconds
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loadingSequence = [
+                { id: 'orderNumber', value: '156237' },
+                { id: 'ticketStatus', value: '<span class="valid-status">Valid</span>' },
+                { id: 'purchaseDate', value: '27 JUL 2025' },
+                { id: 'expiringDate', value: '4 AUG 2025' },
+                { id: 'purchasedBy', value: 'Shouhei-234' }
+            ];
+
+            loadingSequence.forEach((item, index) => {
+                setTimeout(() => {
+                    const element = document.getElementById(item.id);
+                    element.innerHTML = item.value;
+                    element.classList.add('loaded');
+                }, (index + 1) * 3000); // 3 second intervals
+            });
+
+            // Load the check icon after all details are loaded
+            setTimeout(() => {
+                const checkIcon = document.querySelector('.check-icon');
+                checkIcon.classList.add('loaded');
+            }, (loadingSequence.length + 1) * 3000); // After all details + 3 seconds
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
